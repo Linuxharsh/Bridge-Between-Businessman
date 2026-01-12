@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard-section</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <h1>Welcome to Dashboard</h1>
+  <p>This is the dashboard section for users after logging in.</p>
+
+  <div id="roleSection"></div>
+
+  <button onclick="Logout()">Logout</button>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+  <script src="../js/firebase.js"></script>
+
+  <script src="../js/logger.js"></script>
+
+  <script src="../js/auth.js"></script>
+
+  <script src="../js/business.js"></script>
+
+  <script src="../js/investor.js"></script>
+
+  <script src="../js/banker.js"></script>
+
+  <script src="../js/advisor.js"></script>
+
+  <script>
+    auth.onAuthStateChanged(user => {
+      if (user) {
+        db.collection("users").doc(user.uid).get().then(doc => {
+          const role = doc.data().role;
+          const section = document.getElementById('roleSection');
+          if (role === 'Businessman') {
+            section.innerHTML = `<h3>Business Idea</h3>
+              <textarea id="idea"></textarea><br>
+              <button onclick="postIdea()">Submit Idea</button>`;
+          } else if (role === 'Investor') {
+            section.innerHTML = `<h3>Investor Proposal</h3>
+              <textarea id="Proposal"></textarea><br>
+              <button onclick="postInvestorProposal()">Submit Proposal</button>`;
+          } else if (role === 'Banker') {
+            section.innerHTML = `<h3>Banker loan</h3>
+              <textarea id="loan"></textarea><br>
+              <button onclick="postLoan()">Submit loan</button>`;
+          } else if (role === 'Advisor') {
+            section.innerHTML = `<h3>Advisor Solution</h3>
+              <textarea id="solution"></textarea><br>
+              <button onclick="postSolution()">Submit Post</button>`;
+          }
+        });
+      } else {
+        window.location.href = 'login.html';
+      }
+    });
+
+    function Logout() {
+      auth.signOut();
+      window.location.href = 'login.html';
+    }
+  </script>
